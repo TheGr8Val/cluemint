@@ -7,7 +7,7 @@
     "notice": "Statuses are assigned by human reviewers. 'needs-review' means no judgment has been made. Nothing in this catalogue is automatically recommended or certified safe.",
     "schema_version": 1,
     "generator": "cluemint/scripts/build_catalogue.py",
-    "generated_at": "2026-11-21T19:38:33Z",
+    "generated_at": "2026-11-21T22:34:13Z",
     "tool_count": 2
   },
   "tasks": [
@@ -89,11 +89,12 @@
         "structured_output": true
       },
       "maintenance": {
-        "last_commit": null,
-        "last_release": null,
-        "open_issues": null
+        "last_commit": "2026-11-21",
+        "last_release": "2026-11-21",
+        "open_issues": 66,
+        "stars": 41129
       },
-      "notes": "Seed record, not yet reviewed. Username matches are leads, not proof of identity; verify any hit before relying on it. Maintenance fields are intentionally blank until checked."
+      "notes": "Seed record, not yet reviewed. Username matches are leads, not proof of identity; verify any hit before relying on it. Maintenance fields were filled by an automated GitHub refresh on 2026-11-21 and have not been human-verified."
     },
     {
       "id": "spiderfoot",
@@ -124,11 +125,12 @@
         "structured_output": true
       },
       "maintenance": {
-        "last_commit": null,
-        "last_release": null,
-        "open_issues": null
+        "last_commit": "2026-04-13",
+        "last_release": "2022-04-07",
+        "open_issues": 421,
+        "stars": 24812
       },
-      "notes": "Seed record, not yet reviewed. Many modules query third-party services and some need their own API keys; active scans can touch targets directly, so review scope and legal authority before running. Maintenance fields are intentionally blank until checked."
+      "notes": "Seed record, not yet reviewed. Many modules query third-party services and some need their own API keys; active scans can touch targets directly, so review scope and legal authority before running. Maintenance fields were filled by an automated GitHub refresh on 2026-11-21 and have not been human-verified."
     }
   ]
 }

@@ -24,10 +24,12 @@ ai_integration:
   api: true
   structured_output: true
 maintenance:
-  last_commit: null
-  last_release: null
-  open_issues: null
+  last_commit: 2026-04-13
+  last_release: 2022-04-07
+  open_issues: 421
+  stars: 24812
 notes: >-
   Seed record, not yet reviewed. Many modules query third-party services and some
   need their own API keys; active scans can touch targets directly, so review scope and
-  legal authority before running. Maintenance fields are intentionally blank until checked.
+  legal authority before running. Maintenance fields were filled by an automated GitHub refresh
+  on 2026-11-21 and have not been human-verified.
