@@ -1,0 +1,32 @@
+name: ClueMint Build
+
+# Manual only: the "ClueMint Validate" workflow already runs on every pull request and push to main.
+# Run this one by hand to produce a downloadable catalogue.json artifact. It never deploys.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Validate, test, and build the ClueMint catalogue
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Validate ClueMint records
+        run: python scripts/validate_catalogue.py
+      - name: Run ClueMint tests
+        run: python -m pytest
+      - name: Build ClueMint catalogue
+        run: python scripts/build_catalogue.py
+      - name: Upload catalogue artifact (no deployment)
+        uses: actions/upload-artifact@v4
+        with:
+          name: cluemint-catalogue
+          path: site/catalogue.json

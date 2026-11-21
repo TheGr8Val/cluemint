@@ -1,0 +1,11 @@
+[project]
+name = "cluemint"
+version = "0.1.0"
+description = "ClueMint — OSINT Tool Discovery: a continuously refreshed, human-curated catalogue of open-source OSINT tools, investigation workflows, and AI-ready integrations."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["scripts"]

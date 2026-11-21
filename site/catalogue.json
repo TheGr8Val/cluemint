@@ -1,0 +1,134 @@
+{
+  "meta": {
+    "project": "ClueMint",
+    "title": "ClueMint — OSINT Tool Discovery",
+    "tagline": "Fresh clues. Curated tools. Clear judgment.",
+    "description": "ClueMint is a continuously refreshed, human-curated catalogue that helps investigators find, evaluate, and responsibly use open-source OSINT tools, investigation workflows, and AI-ready integrations.",
+    "notice": "Statuses are assigned by human reviewers. 'needs-review' means no judgment has been made. Nothing in this catalogue is automatically recommended or certified safe.",
+    "schema_version": 1,
+    "generator": "cluemint/scripts/build_catalogue.py",
+    "generated_at": "2026-11-21T19:38:33Z",
+    "tool_count": 2
+  },
+  "tasks": [
+    {
+      "id": "username-search",
+      "name": "Username search",
+      "description": "Find accounts that share a username across public sites and platforms.",
+      "tool_count": 1
+    },
+    {
+      "id": "attack-surface-mapping",
+      "name": "Attack surface mapping",
+      "description": "Map an organisation's or domain's public footprint (hosts, DNS, exposed services).",
+      "tool_count": 1
+    },
+    {
+      "id": "domain-and-dns",
+      "name": "Domain and DNS research",
+      "description": "Investigate domains, subdomains, WHOIS, and DNS history.",
+      "tool_count": 1
+    },
+    {
+      "id": "email-investigation",
+      "name": "Email investigation",
+      "description": "Analyse public information tied to an email address or domain.",
+      "tool_count": 1
+    },
+    {
+      "id": "social-media",
+      "name": "Social media analysis",
+      "description": "Collect and analyse public social media content.",
+      "tool_count": 1
+    },
+    {
+      "id": "image-and-geolocation",
+      "name": "Image and geolocation",
+      "description": "Verify imagery and determine where media was captured.",
+      "tool_count": 0
+    },
+    {
+      "id": "breach-and-leak-research",
+      "name": "Breach and leak research",
+      "description": "Check public breach and leak datasets for exposure.",
+      "tool_count": 0
+    },
+    {
+      "id": "reporting-and-case-management",
+      "name": "Reporting and case management",
+      "description": "Organise evidence, notes, and findings for an investigation.",
+      "tool_count": 0
+    }
+  ],
+  "tools": [
+    {
+      "id": "maigret",
+      "name": "Maigret",
+      "repository": "https://github.com/soxoj/maigret",
+      "homepage": "https://github.com/soxoj/maigret",
+      "description": "Collects a dossier on a person by username, checking a large list of public sites for matching accounts and extracting available profile information.",
+      "status": "needs-review",
+      "tasks": [
+        "username-search",
+        "social-media"
+      ],
+      "language": "Python",
+      "license": "MIT",
+      "documentation": "unknown",
+      "install": {
+        "method": "pip",
+        "command": "pip install maigret"
+      },
+      "requirements": {
+        "api_key": false,
+        "docker": false
+      },
+      "ai_integration": {
+        "mcp": false,
+        "api": false,
+        "structured_output": true
+      },
+      "maintenance": {
+        "last_commit": null,
+        "last_release": null,
+        "open_issues": null
+      },
+      "notes": "Seed record, not yet reviewed. Username matches are leads, not proof of identity; verify any hit before relying on it. Maintenance fields are intentionally blank until checked."
+    },
+    {
+      "id": "spiderfoot",
+      "name": "SpiderFoot",
+      "repository": "https://github.com/smicallef/spiderfoot",
+      "homepage": "https://www.spiderfoot.net/",
+      "description": "Automates OSINT collection about domains, IP addresses, emails, usernames and more by running many data-source modules and correlating the results.",
+      "status": "needs-review",
+      "tasks": [
+        "attack-surface-mapping",
+        "domain-and-dns",
+        "email-investigation"
+      ],
+      "language": "Python",
+      "license": "MIT",
+      "documentation": "unknown",
+      "install": {
+        "method": "source",
+        "command": "git clone https://github.com/smicallef/spiderfoot.git && cd spiderfoot && pip install -r requirements.txt"
+      },
+      "requirements": {
+        "api_key": false,
+        "docker": false
+      },
+      "ai_integration": {
+        "mcp": false,
+        "api": true,
+        "structured_output": true
+      },
+      "maintenance": {
+        "last_commit": null,
+        "last_release": null,
+        "open_issues": null
+      },
+      "notes": "Seed record, not yet reviewed. Many modules query third-party services and some need their own API keys; active scans can touch targets directly, so review scope and legal authority before running. Maintenance fields are intentionally blank until checked."
+    }
+  ]
+}

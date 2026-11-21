@@ -1,0 +1,26 @@
+# ClueMint task taxonomy. Tool records reference these IDs in their `tasks` list.
+tasks:
+  - id: username-search
+    name: Username search
+    description: Find accounts that share a username across public sites and platforms.
+  - id: attack-surface-mapping
+    name: Attack surface mapping
+    description: Map an organisation's or domain's public footprint (hosts, DNS, exposed services).
+  - id: domain-and-dns
+    name: Domain and DNS research
+    description: Investigate domains, subdomains, WHOIS, and DNS history.
+  - id: email-investigation
+    name: Email investigation
+    description: Analyse public information tied to an email address or domain.
+  - id: social-media
+    name: Social media analysis
+    description: Collect and analyse public social media content.
+  - id: image-and-geolocation
+    name: Image and geolocation
+    description: Verify imagery and determine where media was captured.
+  - id: breach-and-leak-research
+    name: Breach and leak research
+    description: Check public breach and leak datasets for exposure.
+  - id: reporting-and-case-management
+    name: Reporting and case management
+    description: Organise evidence, notes, and findings for an investigation.

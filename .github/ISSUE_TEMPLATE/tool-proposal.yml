@@ -1,0 +1,103 @@
+name: ClueMint — propose a tool
+description: Propose an open-source OSINT tool for the ClueMint catalogue.
+title: "[Tool proposal] "
+labels: ["tool-proposal", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing to ClueMint. Proposals can only request the status `needs-review` or
+        `experimental`; `recommended` is granted only by a maintainer review. Write `unknown` rather than
+        guessing, and please do not include personal data about individuals or any secrets.
+  - type: input
+    id: repository
+    attributes:
+      label: Repository URL
+      placeholder: https://github.com/owner/tool
+    validations:
+      required: true
+  - type: dropdown
+    id: tasks
+    attributes:
+      label: Proposed task categories
+      description: Choose all that apply (IDs from data/taxonomies/tasks.yaml).
+      multiple: true
+      options:
+        - username-search
+        - attack-surface-mapping
+        - domain-and-dns
+        - email-investigation
+        - social-media
+        - image-and-geolocation
+        - breach-and-leak-research
+        - reporting-and-case-management
+    validations:
+      required: true
+  - type: input
+    id: other_tasks
+    attributes:
+      label: Other category you think is missing (optional)
+  - type: textarea
+    id: why_useful
+    attributes:
+      label: Why is it useful?
+      description: What investigative problem does it solve, and how is it better or different from listed tools?
+    validations:
+      required: true
+  - type: textarea
+    id: maintenance_evidence
+    attributes:
+      label: Evidence that it is maintained
+      description: Links to recent commits or releases, open-issue activity, maintainer responses. Say `unknown` if you have not checked.
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License
+      description: SPDX identifier if possible (for example MIT, Apache-2.0, GPL-3.0). Write `unknown` if unclear.
+    validations:
+      required: true
+  - type: dropdown
+    id: documentation
+    attributes:
+      label: Documentation quality
+      options:
+        - good
+        - fair
+        - poor
+        - unknown
+    validations:
+      required: true
+  - type: textarea
+    id: concerns
+    attributes:
+      label: Safety, privacy, and authorized-use concerns
+      description: >-
+        Does it actively touch targets, scrape sites against their terms, handle personal data, need API keys,
+        or run risky install steps? What authorisation should a user have before running it? Write `none known`
+        only if you looked.
+    validations:
+      required: true
+  - type: dropdown
+    id: proposed_status
+    attributes:
+      label: Proposed status
+      description: Only these two are available to proposals. A maintainer decides the final status.
+      options:
+        - needs-review
+        - experimental
+      default: 0
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Checklist
+      options:
+        - label: The tool is open source and its license is stated in the repository.
+          required: true
+        - label: This proposal contains no personal data about individuals and no secrets.
+          required: true
+        - label: I understand maintainers decide the status and nothing is approved or published automatically.
+          required: true

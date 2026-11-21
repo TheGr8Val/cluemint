@@ -1,0 +1,33 @@
+# ClueMint tool record. Seed data: facts below are unverified until a human reviews them.
+name: SpiderFoot
+repository: https://github.com/smicallef/spiderfoot
+homepage: https://www.spiderfoot.net/
+description: >-
+  Automates OSINT collection about domains, IP addresses, emails, usernames and more
+  by running many data-source modules and correlating the results.
+status: needs-review
+tasks:
+  - attack-surface-mapping
+  - domain-and-dns
+  - email-investigation
+language: Python
+license: MIT
+documentation: unknown
+install:
+  method: source
+  command: git clone https://github.com/smicallef/spiderfoot.git && cd spiderfoot && pip install -r requirements.txt
+requirements:
+  api_key: false
+  docker: false
+ai_integration:
+  mcp: false
+  api: true
+  structured_output: true
+maintenance:
+  last_commit: null
+  last_release: null
+  open_issues: null
+notes: >-
+  Seed record, not yet reviewed. Many modules query third-party services and some
+  need their own API keys; active scans can touch targets directly, so review scope and
+  legal authority before running. Maintenance fields are intentionally blank until checked.

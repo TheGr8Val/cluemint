@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+candidates*.yaml
+.server.pid
+data/cache/
+*.log
+validation-summary.md

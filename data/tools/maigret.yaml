@@ -1,0 +1,31 @@
+# ClueMint tool record. Seed data: facts below are unverified until a human reviews them.
+name: Maigret
+repository: https://github.com/soxoj/maigret
+homepage: https://github.com/soxoj/maigret
+description: >-
+  Collects a dossier on a person by username, checking a large list of public sites
+  for matching accounts and extracting available profile information.
+status: needs-review
+tasks:
+  - username-search
+  - social-media
+language: Python
+license: MIT
+documentation: unknown
+install:
+  method: pip
+  command: pip install maigret
+requirements:
+  api_key: false
+  docker: false
+ai_integration:
+  mcp: false
+  api: false
+  structured_output: true
+maintenance:
+  last_commit: null
+  last_release: null
+  open_issues: null
+notes: >-
+  Seed record, not yet reviewed. Username matches are leads, not proof of identity;
+  verify any hit before relying on it. Maintenance fields are intentionally blank until checked.

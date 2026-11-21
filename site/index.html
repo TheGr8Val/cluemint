@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClueMint — OSINT Tool Discovery</title>
+  <meta name="description" content="ClueMint is a continuously refreshed, human-curated catalogue that helps investigators find, evaluate, and responsibly use open-source OSINT tools, investigation workflows, and AI-ready integrations.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>ClueMint</h1>
+      <p class="tagline">Fresh clues. Curated tools. Clear judgment.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="notice" id="notice" role="note"></p>
+
+    <section class="controls" aria-label="Search and filters">
+      <label class="field grow">
+        <span>Search</span>
+        <input id="q" type="search" placeholder="Name, description, language, task…" autocomplete="off">
+      </label>
+      <label class="field">
+        <span>Task</span>
+        <select id="task"><option value="">All tasks</option></select>
+      </label>
+      <label class="field">
+        <span>Status</span>
+        <select id="status"><option value="">All statuses</option></select>
+      </label>
+      <label class="field">
+        <span>Install</span>
+        <select id="install"><option value="">Any method</option></select>
+      </label>
+      <fieldset class="checks">
+        <legend>Requirements &amp; AI-readiness</legend>
+        <label><input type="checkbox" id="f-noapikey"> No API key</label>
+        <label><input type="checkbox" id="f-nodocker"> No Docker</label>
+        <label><input type="checkbox" id="f-mcp"> MCP</label>
+        <label><input type="checkbox" id="f-api"> API</label>
+        <label><input type="checkbox" id="f-structured"> Structured output</label>
+      </fieldset>
+    </section>
+
+    <p class="count" id="count" aria-live="polite"></p>
+    <section id="results" class="results" aria-label="Tools"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap" id="footer"></div>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+    var state = { data: null };
+    var $ = function (id) { return document.getElementById(id); };
+
+    function el(tag, className, text) {
+      var node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined && text !== null) node.textContent = text;
+      return node;
+    }
+    function safeUrl(u) { return /^https?:\/\//i.test(u) ? u : null; }
+    function link(url, label) {
+      var a = el("a", null, label);
+      var safe = safeUrl(url);
+      if (safe) { a.href = safe; a.rel = "noopener noreferrer"; a.target = "_blank"; }
+      return a;
+    }
+    function yesNo(v) { return v ? "Yes" : "No"; }
+    function option(select, value, label) {
+      var o = el("option", null, label); o.value = value; select.appendChild(o);
+    }
+
+    function fact(label, value) {
+      var wrap = el("div", "fact");
+      wrap.appendChild(el("dt", null, label));
+      wrap.appendChild(el("dd", null, value === null || value === undefined ? "unknown" : String(value)));
+      return wrap;
+    }
+
+    function card(tool, taskNames) {
+      var c = el("article", "card");
+      var head = el("div", "card-head");
+      head.appendChild(el("h2", null, tool.name));
+      head.appendChild(el("span", "badge status-" + tool.status, tool.status));
+      c.appendChild(head);
+      c.appendChild(el("p", "desc", tool.description));
+
+      var chips = el("ul", "chips");
+      tool.tasks.forEach(function (t) { chips.appendChild(el("li", null, taskNames[t] || t)); });
+      c.appendChild(chips);
+
+      var facts = el("dl", "facts");
+      facts.appendChild(fact("Language", tool.language));
+      facts.appendChild(fact("License", tool.license));
+      facts.appendChild(fact("Docs", tool.documentation));
+      facts.appendChild(fact("API key", yesNo(tool.requirements.api_key)));
+      facts.appendChild(fact("Docker", yesNo(tool.requirements.docker)));
+      facts.appendChild(fact("MCP", yesNo(tool.ai_integration.mcp)));
+      facts.appendChild(fact("API", yesNo(tool.ai_integration.api)));
+      facts.appendChild(fact("Structured output", yesNo(tool.ai_integration.structured_output)));
+      facts.appendChild(fact("Last commit", tool.maintenance.last_commit));
+      facts.appendChild(fact("Last release", tool.maintenance.last_release));
+      facts.appendChild(fact("Open issues", tool.maintenance.open_issues));
+      facts.appendChild(fact("Stars", tool.maintenance.stars));
+      c.appendChild(facts);
+
+      var inst = el("div", "install");
+      inst.appendChild(el("span", "install-method", "Install (" + tool.install.method + ")"));
+      inst.appendChild(el("code", null, tool.install.command));
+      c.appendChild(inst);
+
+      if (tool.notes) c.appendChild(el("p", "notes", tool.notes));
+      if (tool.review) {
+        c.appendChild(el("p", "review", "Reviewed by " + tool.review.reviewed_by + " on " + tool.review.reviewed_at));
+      }
+      if (tool.safety) {
+        var s = el("div", "notes");
+        s.appendChild(el("p", null, "Authorized use only: " + yesNo(tool.safety.authorized_use_only)));
+        (tool.safety.concerns || []).forEach(function (concern) { s.appendChild(el("p", null, "Concern: " + concern)); });
+        c.appendChild(s);
+      }
+
+      var links = el("p", "links");
+      links.appendChild(link(tool.repository, "Repository"));
+      if (tool.homepage && tool.homepage !== tool.repository) links.appendChild(link(tool.homepage, "Homepage"));
+      c.appendChild(links);
+      return c;
+    }
+
+    function matches(tool, f, taskNames) {
+      if (f.task && tool.tasks.indexOf(f.task) === -1) return false;
+      if (f.status && tool.status !== f.status) return false;
+      if (f.install && tool.install.method !== f.install) return false;
+      if (f.noapikey && tool.requirements.api_key) return false;
+      if (f.nodocker && tool.requirements.docker) return false;
+      if (f.mcp && !tool.ai_integration.mcp) return false;
+      if (f.api && !tool.ai_integration.api) return false;
+      if (f.structured && !tool.ai_integration.structured_output) return false;
+      if (f.q) {
+        var hay = [tool.name, tool.description, tool.language, tool.license, tool.notes || ""]
+          .concat(tool.tasks.map(function (t) { return (taskNames[t] || t) + " " + t; }))
+          .join(" ").toLowerCase();
+        var terms = f.q.toLowerCase().split(/\s+/).filter(Boolean);
+        for (var i = 0; i < terms.length; i++) if (hay.indexOf(terms[i]) === -1) return false;
+      }
+      return true;
+    }
+
+    function render() {
+      var d = state.data;
+      var taskNames = {};
+      d.tasks.forEach(function (t) { taskNames[t.id] = t.name; });
+      var f = {
+        q: $("q").value.trim(), task: $("task").value, status: $("status").value, install: $("install").value,
+        noapikey: $("f-noapikey").checked, nodocker: $("f-nodocker").checked,
+        mcp: $("f-mcp").checked, api: $("f-api").checked, structured: $("f-structured").checked
+      };
+      var shown = d.tools.filter(function (t) { return matches(t, f, taskNames); });
+      var box = $("results");
+      box.textContent = "";
+      shown.forEach(function (t) { box.appendChild(card(t, taskNames)); });
+      if (!shown.length) box.appendChild(el("p", "empty", "No tools match these filters."));
+      $("count").textContent = "Showing " + shown.length + " of " + d.tools.length + " tool" + (d.tools.length === 1 ? "" : "s");
+    }
+
+    function init(d) {
+      state.data = d;
+      $("notice").textContent = d.meta.notice;
+      d.tasks.forEach(function (t) { option($("task"), t.id, t.name + " (" + t.tool_count + ")"); });
+      var statuses = {}, methods = {};
+      d.tools.forEach(function (t) { statuses[t.status] = 1; methods[t.install.method] = 1; });
+      Object.keys(statuses).sort().forEach(function (s) { option($("status"), s, s); });
+      Object.keys(methods).sort().forEach(function (m) { option($("install"), m, m); });
+      $("footer").textContent = d.meta.project + " · catalogue generated " + d.meta.generated_at +
+        " · schema v" + d.meta.schema_version;
+      ["q", "task", "status", "install", "f-noapikey", "f-nodocker", "f-mcp", "f-api", "f-structured"]
+        .forEach(function (id) { $(id).addEventListener("input", render); });
+      render();
+    }
+
+    fetch("catalogue.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(init)
+      .catch(function (e) {
+        $("results").appendChild(el("p", "empty",
+          "Could not load catalogue.json (" + e.message + "). Run the build, then serve this folder over HTTP " +
+          "(opening the file directly will not work)."));
+      });
+  })();
+  </script>
+</body>
+</html>
